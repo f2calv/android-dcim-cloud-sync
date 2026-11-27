@@ -5,8 +5,8 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 3.0
 
 $scripts = @(
-    (Join-Path $HOME '.copilot/skills/dotnet-maui/scripts/Build-Apk.ps1'),
-    (Join-Path (Split-Path $PSScriptRoot -Parent) '.github/.github/skills/dotnet-maui/scripts/Build-Apk.ps1')
+    (Join-Path (Split-Path $PSScriptRoot -Parent) '.github/.github/skills/dotnet-maui/scripts/Build-Apk.ps1'),
+    (Join-Path $HOME '.copilot/skills/dotnet-maui/scripts/Build-Apk.ps1')
 )
 $implementation = $scripts | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
 if (-not $implementation) { throw "Build-Apk.ps1 was not found. Link the central skills folder or clone the central repository beside this repository." }
