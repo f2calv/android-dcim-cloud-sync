@@ -123,7 +123,7 @@ public sealed partial class BackupService(
         var unreadableCount = 0;
         var uploadedBytes = 0L;
 
-        await foreach (var item in items.ConfigureAwait(false))
+        await foreach (var item in items.WithCancellation(cancellationToken).ConfigureAwait(false))
         {
             itemCount++;
             var run = new ItemProgress(progress, itemCount, counts.GetValueOrDefault(BackupItemOutcome.Uploaded), uploadedBytes, item);
