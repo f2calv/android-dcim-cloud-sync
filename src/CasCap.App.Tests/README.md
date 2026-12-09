@@ -15,14 +15,14 @@ dotnet test --project .\src\CasCap.App.Tests\CasCap.App.Tests.csproj
 | --- | --- | --- | --- |
 | [`FileSystemMediaSourceTests`](Tests/Unit/FileSystemMediaSourceTests.cs) | `Discovery` | 4 | 5 |
 | [`MediaInventoryServiceTests`](Tests/Unit/MediaInventoryServiceTests.cs) | `Hashing` | 3 | 3 |
-| [`BackupServiceTests`](Tests/Unit/BackupServiceTests.cs) | `Backup` | 15 | 17 |
+| [`BackupServiceTests`](Tests/Unit/BackupServiceTests.cs) | `Backup` | 16 | 18 |
 | [`MediaStoreItemPathTests`](Tests/Unit/MediaStoreItemPathTests.cs) | `Discovery` | 3 | 20 |
-| **Total** | | **25** | **45** |
+| **Total** | | **26** | **46** |
 
 The trait categories are `Discovery`, for finding and opening folder media and mapping MediaStore rows; `Hashing`, for scan
 summaries, duplicates, unreadable files and cancellation; and `Backup`, for uploads, existing
 matching, conflicting and unverified backups, a concurrent writer, an item changed after hashing,
-unreadable files, destination failures, serialized runs, incremental runs from a checkpoint, quick and full checks,
+unreadable files, destination failures, serialized runs, discovery enumeration cancellation, incremental runs from a checkpoint, quick and full checks,
 per-item progress phases and the backup log. The `Backup` tests use the in-memory
 `InMemoryBackupDestination`, `InMemoryCheckpointStore`, `InMemoryBackupLog` and `StaticOptionsMonitor`. `ChangingMediaSource` serves different content on its second open,
 `GatedMediaSource` holds discovery open to observe overlapping runs, and `ChangeTrackingMediaSource` versions its items and counts opens. The `*_UnreadableItem`

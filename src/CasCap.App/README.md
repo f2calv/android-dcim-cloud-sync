@@ -73,6 +73,9 @@ Because the destination is the record of what is backed up, an interrupted run r
 skipping items that already match, with no per-item local state. Unreadable items are counted and skipped;
 a `BackupDestinationException` stops the run.
 
+Caller cancellation is passed to both discovery and its asynchronous enumerator, so a canceled run
+also stops discovery sources that observe cancellation only when enumerated.
+
 Runs are serialized by one lock, so a run started during another waits for it. When the source
 implements `IChangeTrackingMediaSource` and a checkpoint store is registered, every run takes a change
 token before discovery and saves it when no item was unreadable. `BackUpChangesAsync` then lists only

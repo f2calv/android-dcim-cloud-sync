@@ -1,3 +1,4 @@
+using CasCap.Abstractions;
 using CasCap.Exceptions;
 
 namespace CasCap.Tests.Unit;
@@ -123,6 +124,22 @@ public sealed class BackupServiceTests
         _ = await Task.WhenAll(first, second);
 
         Assert.Equal((1, 2), (startedWhileFirstRuns, source.DiscoverCount));
+    }
+
+    [Fact]
+    public async Task BackUpAsync_CancelsEnumeration()
+    {
+        using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        var source = new EnumerationCancellationMediaSource(cancellation.Cancel);
+        using var service = new BackupService(
+            NullLogger<BackupService>.Instance, TimeProvider.System, source, new InMemoryBackupDestination());
+
+        // S9426: the discovery argument does not guarantee propagation to GetAsyncEnumerator.
+        var exception = await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => service.BackUpAsync(null, cancellation.Token));
+
+        Assert.Equal(cancellation.Token, source.EnumerationToken);
+        Assert.Equal(cancellation.Token, exception.CancellationToken);
     }
 
     [Fact]
@@ -264,4 +281,29 @@ public sealed class BackupServiceTests
 
     private static BackupService CreateService(TemporaryMediaFolder folder, InMemoryBackupDestination destination) =>
         new(NullLogger<BackupService>.Instance, TimeProvider.System, folder.Source, destination);
+
+    /// <summary>Observes cancellation supplied to enumeration independently of the discovery argument.</summary>
+    /// <param name="onEnumerationStarted">Cancels the caller after enumeration starts.</param>
+    private sealed class EnumerationCancellationMediaSource(Action onEnumerationStarted) : IMediaSource
+    {
+        /// <summary>Gets the token supplied to the enumerator.</summary>
+        public CancellationToken EnumerationToken { get; private set; }
+
+        /// <inheritdoc/>
+        public IAsyncEnumerable<MediaItem> DiscoverAsync(CancellationToken cancellationToken) => EnumerateAsync();
+
+        /// <inheritdoc/>
+        public Task<Stream> OpenReadAsync(MediaItem item, CancellationToken cancellationToken) =>
+            throw new NotSupportedException("The cancellation source discovers no items.");
+
+        private async IAsyncEnumerable<MediaItem> EnumerateAsync(
+            [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
+        {
+            await Task.CompletedTask;
+            EnumerationToken = cancellationToken;
+            onEnumerationStarted();
+            cancellationToken.ThrowIfCancellationRequested();
+            yield break;
+        }
+    }
 }
