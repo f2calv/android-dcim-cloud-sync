@@ -86,6 +86,7 @@ BenchmarkDotNet.Artifacts/
 project.lock.json
 project.fragment.lock.json
 artifacts/
+build-apk.local.psd1
 
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt

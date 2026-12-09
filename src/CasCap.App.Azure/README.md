@@ -60,10 +60,10 @@ with short-lived tokens and a no-delete role as decided in
 | --- | --- | --- |
 | [CasCap.App](../CasCap.App/README.md) | All | Backup contract, models and exception |
 | `CasCap.Api.Azure.Storage` project in a sibling `CasCap.Api.Azure` checkout | Debug | Create-only uploads and metadata reads |
-| `CasCap.Api.Azure.Storage` 2.1.0 package | Release | Published create-only uploads and metadata reads |
+| `CasCap.Api.Azure.Storage` 2.1.1 package | Release | Published create-only uploads and metadata reads |
 
 The `net11.0` framework supplies `IOptionsMonitor`; it needs no explicit package reference.
 
-Release builds restore `CasCap.Api.Azure.Storage` 2.1.0, which contains `UploadBlobIfNotExistsAsync`
+Release builds restore `CasCap.Api.Azure.Storage` 2.1.1, which contains `UploadBlobIfNotExistsAsync`
 and `GetBlobMetadataAsync`; Debug retains the sibling-source substitution. The library also brings
 the Azure Queue and Table SDKs. This project is not packable and publishes no separate NuGet package.

@@ -121,11 +121,11 @@ The [central package versions](../../Directory.Packages.props) supply these dire
 | Package | Version | Targets | Use |
 | --- | --- | --- | --- |
 | `Microsoft.Maui.Controls` | `11.0.10` | All | MAUI application, Shell and XAML controls |
-| `Microsoft.Extensions.Logging.Debug` | `11.0.0` | All | Debug-build logging provider |
-| `Microsoft.Extensions.Configuration.EnvironmentVariables` | `11.0.0` | Windows | Environment-variable configuration |
-| `Microsoft.Extensions.Options.ConfigurationExtensions` | `11.0.0` | All | Binds the media source, sign-in and backup configuration |
-| `Microsoft.Extensions.Options.DataAnnotations` | `11.0.0` | All | Validates the media source, sign-in and backup configuration |
-| `Microsoft.Identity.Client` | `4.92.0` | Android | MSAL sign-in and token refresh |
+| `Microsoft.Extensions.Logging.Debug` | `11.0.1` | All | Debug-build logging provider |
+| `Microsoft.Extensions.Configuration.EnvironmentVariables` | `11.0.1` | Windows | Environment-variable configuration |
+| `Microsoft.Extensions.Options.ConfigurationExtensions` | `11.0.1` | All | Binds the media source, sign-in and backup configuration |
+| `Microsoft.Extensions.Options.DataAnnotations` | `11.0.1` | All | Validates the media source, sign-in and backup configuration |
+| `Microsoft.Identity.Client` | `4.93.0` | Android | MSAL sign-in and token refresh |
 | `Xamarin.AndroidX.Work.Runtime` | `2.12.0` | Android | WorkManager background scheduling; paired with MAUI's AndroidX Lifecycle 2.11.0.1 dependency line |
 
 | Project reference | Use |

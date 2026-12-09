@@ -7,7 +7,7 @@ services:
   #https://github.com/azure/azurite
   azurite:
     # Upstream publishes no major alias; retain this verified release tag.
-    image: mcr.microsoft.com/azure-storage/azurite:3.37.0
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
     restart: unless-stopped
     # Blob only. --skipApiVersionCheck accepts the newest service version sent by current Azure SDKs.
     command: azurite-blob --blobHost 0.0.0.0 --location /data --skipApiVersionCheck

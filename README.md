@@ -85,7 +85,7 @@ dotnet build .\android-dcim-cloud-sync.Debug.slnx --configuration Debug
 ```
 
 On Windows this builds both the Android and Windows targets; on other operating systems only the
-Android target is built. Release builds use the published `CasCap.Api.Azure.Storage` **2.1.0**,
+Android target is built. Release builds use the published `CasCap.Api.Azure.Storage` **2.1.1**,
 including create-only uploads and metadata lookup; no sibling checkout is required for Release.
 The Release solution contains only this repository's projects and exposes only the Release configuration.
 
@@ -157,9 +157,11 @@ phone. To sideload onto a phone without enabling debugging, build a Release APK:
 ./build-apk.ps1 -Install -Device emulator-5554  # also installs it over an earlier build on an emulator
 ```
 
-On Linux or macOS, run `./build-apk.sh` with the same arguments. The shim runs the
+On Linux or macOS, run `./build-apk.sh` with the same arguments. Set an optional output folder in
+`build-apk.local.psd1` using the [example](build-apk.local.psd1.example); `-OutputDirectory`
+overrides it. This setting requires the updated shared helper. The shim runs the
 [shared script](https://github.com/f2calv/.github/blob/main/.github/skills/dotnet-maui/scripts/Build-Apk.ps1)
-from `~/.copilot/skills/dotnet-maui` or a clone of that repository beside this one. The script:
+from a clone of that repository beside this one, or from `~/.copilot/skills/dotnet-maui`. The script:
 
 - cleans and publishes a trimmed Release build;
 - signs it with the sideload keystore when available, otherwise with this machine's Android debug key;
