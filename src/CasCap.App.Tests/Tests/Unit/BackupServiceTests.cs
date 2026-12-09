@@ -290,7 +290,7 @@ public sealed class BackupServiceTests
         public CancellationToken EnumerationToken { get; private set; }
 
         /// <inheritdoc/>
-        public IAsyncEnumerable<MediaItem> DiscoverAsync(CancellationToken cancellationToken) => EnumerateAsync();
+        public IAsyncEnumerable<MediaItem> DiscoverAsync(CancellationToken cancellationToken) => EnumerateAsync(CancellationToken.None);
 
         /// <inheritdoc/>
         public Task<Stream> OpenReadAsync(MediaItem item, CancellationToken cancellationToken) =>
