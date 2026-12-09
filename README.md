@@ -85,7 +85,7 @@ dotnet build .\android-dcim-cloud-sync.Debug.slnx --configuration Debug
 ```
 
 On Windows this builds both the Android and Windows targets; on other operating systems only the
-Android target is built. Release builds use the published `CasCap.Api.Azure.Storage` **2.1.0**,
+Android target is built. Release builds use the published `CasCap.Api.Azure.Storage` **2.1.1**,
 including create-only uploads and metadata lookup; no sibling checkout is required for Release.
 The Release solution contains only this repository's projects and exposes only the Release configuration.
 
